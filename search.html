@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحرواي - البحث عن رحلة</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="images/sahrawi_logo.png" alt="صحرواي" class="nav-logo">
+                <span class="nav-title">صحرواي</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="search.html" class="nav-link active">البحث عن رحلة</a>
+                <a href="add-trip.html" class="nav-link">إضافة رحلة</a>
+                <a href="profile.html" class="nav-link">الملف الشخصي</a>
+                <a href="bookings.html" class="nav-link">حجوزاتي</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">البحث عن رحلة</h1>
+                <p class="page-subtitle">ابحث عن الرحلة المناسبة لك</p>
+            </div>
+
+            <!-- نموذج البحث -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">معايير البحث</h2>
+                </div>
+                
+                <form id="search-form" class="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="search-from">من</label>
+                            <input type="text" id="search-from" placeholder="نقطة الانطلاق" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="search-to">إلى</label>
+                            <input type="text" id="search-to" placeholder="الوجهة" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="search-date">التاريخ</label>
+                            <input type="date" id="search-date">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="search-passengers">عدد الركاب</label>
+                            <select id="search-passengers">
+                                <option value="1">راكب واحد</option>
+                                <option value="2">راكبان</option>
+                                <option value="3">ثلاثة ركاب</option>
+                                <option value="4">أربعة ركاب</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="search-max-price">الحد الأقصى للسعر</label>
+                            <input type="number" id="search-max-price" placeholder="السعر بالدينار" min="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="search-time">وقت المغادرة</label>
+                            <select id="search-time">
+                                <option value="">أي وقت</option>
+                                <option value="morning">صباحاً (6-12)</option>
+                                <option value="afternoon">ظهراً (12-18)</option>
+                                <option value="evening">مساءً (18-24)</option>
+                                <option value="night">ليلاً (24-6)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="performTripSearch()">ابحث عن الرحلات</button>
+                </form>
+            </div>
+
+            <!-- نتائج البحث -->
+            <div id="search-results" class="search-results hidden">
+                <h2 class="section-title">نتائج البحث</h2>
+                <div id="search-results-list" class="trips-grid">
+                    <!-- سيتم عرض النتائج هنا -->
+                </div>
+            </div>
+
+            <!-- رسالة عدم وجود نتائج -->
+            <div id="no-results" class="no-results hidden">
+                <div class="card text-center">
+                    <h3>لم يتم العثور على رحلات</h3>
+                    <p class="text-muted">جرب تعديل معايير البحث أو البحث في تاريخ آخر</p>
+                    <a href="add-trip.html" class="btn btn-primary">أضف رحلتك</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 صحرواي - جميع الحقوق محفوظة</p>
+            <p>تطبيق مشاركة الرحلات الذكي - والقانوني</p>
+        </div>
+    </footer>
+
+    <!-- ملفات JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>
+

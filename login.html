@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحرواي - تسجيل الدخول</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+    <!-- خلفية متحركة -->
+    <div class="animated-background">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+
+    <!-- حاوي تسجيل الدخول -->
+    <div class="login-container">
+        <!-- الجانب الأيسر - معلومات التطبيق -->
+        <div class="login-info">
+            <div class="info-content">
+                <div class="app-logo">
+                    <img src="sahrawi.gif" alt="صحرواي" class="logo-image">
+                    <h1 class="app-title">صحرواي</h1>
+                    <p class="app-subtitle">مشاركة الرحلات الذكية</p>
+                </div>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">🚗</div>
+                        <div class="feature-text">
+                            <h3>رحلات آمنة</h3>
+                            <p>سائقون موثوقون ومعتمدون</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">💰</div>
+                        <div class="feature-text">
+                            <h3>أسعار مناسبة</h3>
+                            <p>وفر حتى 50% من تكلفة النقل</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">⭐</div>
+                        <div class="feature-text">
+                            <h3>تقييمات حقيقية</h3>
+                            <p>نظام تقييم شفاف وموثوق</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-text">
+                            <h3>سهولة الاستخدام</h3>
+                            <p>واجهة بسيطة وسريعة</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-preview">
+                    <div class="stat-item">
+                        <span class="stat-number">1,250+</span>
+                        <span class="stat-label">رحلة مكتملة</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">850+</span>
+                        <span class="stat-label">مستخدم نشط</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">معدل الرضا</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الجانب الأيمن - نموذج تسجيل الدخول -->
+        <div class="login-form-section">
+            <div class="form-container">
+                <!-- رأس النموذج -->
+                <div class="form-header">
+                    <h2 class="form-title">مرحباً بعودتك</h2>
+                    <p class="form-subtitle">سجل دخولك للمتابعة إلى حسابك</p>
+                </div>
+
+                <!-- تبويبات تسجيل الدخول والتسجيل -->
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="showTab('login')">تسجيل الدخول</button>
+                    <button class="tab-btn" onclick="showTab('register')">إنشاء حساب</button>
+                </div>
+
+                <!-- نموذج تسجيل الدخول -->
+                <div id="login-tab" class="tab-content active">
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">البريد الإلكتروني أو رقم الهاتف</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input type="text" id="login-email" placeholder="أدخل بريدك الإلكتروني أو رقم هاتفك" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">كلمة المرور</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="login-password" placeholder="أدخل كلمة المرور" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('login-password')">
+                                    <span class="eye-icon">👁️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" id="remember-me">
+                                <span class="checkmark"></span>
+                                تذكرني
+                            </label>
+                            <a href="#" class="forgot-password" onclick="showForgotPassword()">نسيت كلمة المرور؟</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span class="btn-text">تسجيل الدخول</span>
+                            <span class="btn-loader hidden">جاري التحميل...</span>
+                        </button>
+                    </form>
+                    
+                <!-- نموذج إنشاء حساب -->
+                <div id="register-tab" class="tab-content">
+                    <form id="register-form" class="auth-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="register-firstname">الاسم الأول</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">👤</span>
+                                    <input type="text" id="register-firstname" placeholder="الاسم الأول" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-lastname">اسم العائلة</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">👤</span>
+                                    <input type="text" id="register-lastname" placeholder="اسم العائلة" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-phone">رقم الهاتف</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📱</span>
+                                <input type="tel" id="register-phone" placeholder="05xxxxxxxx" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-email">البريد الإلكتروني</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="register-email" placeholder="example@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-password">كلمة المرور</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="register-password" placeholder="كلمة مرور قوية" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('register-password')">
+                                    <span class="eye-icon">👁️</span>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill"></div>
+                                </div>
+                                <span class="strength-text">قوة كلمة المرور</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-confirm-password">تأكيد كلمة المرور</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="register-confirm-password" placeholder="أعد إدخال كلمة المرور" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-city">المدينة</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🏙️</span>
+                                <input type="text" id="register-city" placeholder="اختر مدينتك" required>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" id="agree-terms" required>
+                                <span class="checkmark"></span>
+                                أوافق على <a href="#" onclick="showTerms()">الشروط والأحكام</a> و <a href="#" onclick="showPrivacy()">سياسة الخصوصية</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span class="btn-text">إنشاء حساب</span>
+                            <span class="btn-loader hidden">جاري الإنشاء...</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- روابط إضافية -->
+                <div class="form-footer">
+                    <p class="help-text">
+                        تحتاج مساعدة؟ 
+                        <a href="#" onclick="showSupport()">تواصل معنا</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لاستعادة كلمة المرور -->
+    <div id="forgot-password-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>استعادة كلمة المرور</h3>
+                <button class="modal-close" onclick="closeForgotPassword()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>أدخل بريدك الإلكتروني وسنرسل لك رابط لإعادة تعيين كلمة المرور</p>
+                <form id="forgot-password-form">
+                    <div class="form-group">
+                        <label for="forgot-email">البريد الإلكتروني</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="forgot-email" placeholder="أدخل بريدك الإلكتروني" required>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">إرسال رابط الاستعادة</button>
+                        <button type="button" class="btn btn-outline" onclick="closeForgotPassword()">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسائل التنبيه -->
+    <div id="message-container" class="message-container"></div>
+
+    <!-- ملفات JavaScript -->
+    <script src="data.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
+

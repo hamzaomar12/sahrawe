@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحرواي - حجوزاتي</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="images/sahrawi_logo.png" alt="صحرواي" class="nav-logo">
+                <span class="nav-title">صحرواي</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="search.html" class="nav-link">البحث عن رحلة</a>
+                <a href="add-trip.html" class="nav-link">إضافة رحلة</a>
+                <a href="profile.html" class="nav-link">الملف الشخصي</a>
+                <a href="bookings.html" class="nav-link active">حجوزاتي</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">حجوزاتي</h1>
+                <p class="page-subtitle">إدارة جميع حجوزاتك ورحلاتك</p>
+            </div>
+
+            <!-- تبويبات الحجوزات -->
+            <div class="tabs-container">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="showTab('upcoming')">الحجوزات القادمة</button>
+                    <button class="tab-btn" onclick="showTab('past')">الرحلات السابقة</button>
+                </div>
+            </div>
+
+            <!-- الحجوزات القادمة -->
+            <div id="upcoming-bookings" class="tab-content active">
+                <div class="bookings-section">
+                    <h2 class="section-title">الحجوزات القادمة</h2>
+                    
+                    <div class="bookings-list">
+                        <div class="booking-card confirmed">
+                            <div class="booking-header">
+                                <div class="booking-route">
+                                    <h3>الزرقاء ← الطفيلة</h3>
+                                    <p class="booking-date">🗓️ الأربعاء، 16 أغسطس 2024</p>
+                                    <p class="booking-time">⏰ 8:00 صباحاً</p>
+                                </div>
+                                <div class="booking-status confirmed">مؤكدة</div>
+                            </div>
+                            
+                            <div class="booking-details">
+                                <div class="driver-info">
+                                    <div class="profile-avatar">أ</div>
+                                    <div>
+                                        <h4>أحمد محمد السالم</h4>
+                                        <div class="rating">★★★★★</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="booking-info">
+                                    <p>🚗 كامري أبيض</p>
+                                    <p>💰 5 اردني</p>
+                                    <p>👥 مقعد واحد محجوز</p>
+                                </div>
+                            </div>
+                            
+                            <div class="booking-actions">
+                                <button class="btn btn-outline" onclick="contactDriver('1')">تواصل مع السائق</button>
+                                <button class="btn btn-danger" onclick="cancelBooking('1')">إلغاء الحجز</button>
+                            </div>
+                        </div>
+
+                        <div class="booking-card pending">
+                            <div class="booking-header">
+                                <div class="booking-route">
+                                    <h3>اربد ← العقبة </h3>
+                                    <p class="booking-date">🗓️ الجمعة، 18 أغسطس 2024</p>
+                                    <p class="booking-time">⏰ 6:30 صباحاً</p>
+                                </div>
+                                <div class="booking-status pending">في الانتظار</div>
+                            </div>
+                            
+                            <div class="booking-details">
+                                <div class="driver-info">
+                                    <div class="profile-avatar">ف</div>
+                                    <div>
+                                        <h4>فاطمة الحربي</h4>
+                                        <div class="rating">★★★★☆</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="booking-info">
+                                    <p>🚗 أكورد فضي</p>
+                                    <p>💰 12 دينار</p>
+                                    <p>👥 مقعدان محجوزان</p>
+                                </div>
+                            </div>
+                            
+                            <div class="booking-actions">
+                                <button class="btn btn-outline" onclick="contactDriver('2')">تواصل مع السائق</button>
+                                <button class="btn btn-danger" onclick="cancelBooking('2')">إلغاء الحجز</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- رسالة عدم وجود حجوزات -->
+                <div id="no-upcoming-bookings" class="no-bookings hidden">
+                    <div class="card text-center">
+                        <h3>لا توجد حجوزات قادمة</h3>
+                        <p class="text-muted">ابحث عن رحلة جديدة واحجز مقعدك</p>
+                        <a href="search.html" class="btn btn-primary">ابحث عن رحلة</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الرحلات السابقة -->
+            <div id="past-bookings" class="tab-content">
+                <div class="bookings-section">
+                    <h2 class="section-title">الرحلات السابقة</h2>
+                    
+                    <div class="bookings-list">
+                        <div class="booking-card completed">
+                            <div class="booking-header">
+                                <div class="booking-route">
+                                    <h3>المفرق ← الزرقاء</h3>
+                                    <p class="booking-date">🗓️ الأحد، 5 أغسطس 2024</p>
+                                    <p class="booking-time">⏰ 2:00 ظهراً</p>
+                                </div>
+                                <div class="booking-status completed">مكتملة</div>
+                            </div>
+                            
+                            <div class="booking-details">
+                                <div class="driver-info">
+                                    <div class="profile-avatar">م</div>
+                                    <div>
+                                        <h4>محمد العتيبي</h4>
+                                        <div class="rating">★★★★★</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="booking-info">
+                                    <p>🚗 كورولا أزرق</p>
+                                    <p>💰 4 دينار</p>
+                                    <p>👥 مقعد واحد</p>
+                                </div>
+                            </div>
+                            
+                            <div class="booking-actions">
+                                <button class="btn btn-outline" onclick="rateTrip('3')">قيم الرحلة</button>
+                                <button class="btn btn-secondary" onclick="bookAgain('3')">احجز مرة أخرى</button>
+                            </div>
+                        </div>
+
+                        <div class="booking-card completed">
+                            <div class="booking-header">
+                                <div class="booking-route">
+                                    <h3>معان ← عمان</h3>
+                                    <p class="booking-date">🗓️ الخميس، 1 أغسطس 2024</p>
+                                    <p class="booking-time">⏰ 7:00 مساءً</p>
+                                </div>
+                                <div class="booking-status completed">مكتملة</div>
+                            </div>
+                            
+                            <div class="booking-details">
+                                <div class="driver-info">
+                                    <div class="profile-avatar">س</div>
+                                    <div>
+                                        <h4>سارة الأحمد</h4>
+                                        <div class="rating">★★★★☆</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="booking-info">
+                                    <p>🚗 سنتافي أسود</p>
+                                    <p>💰 7 دينار</p>
+                                    <p>👥 مقعد واحد</p>
+                                </div>
+                            </div>
+                            
+                            <div class="booking-actions">
+                                <button class="btn btn-outline" onclick="rateTrip('4')">قيم الرحلة</button>
+                                <button class="btn btn-secondary" onclick="bookAgain('4')">احجز مرة أخرى</button>
+                            </div>
+                        </div>
+
+                        <div class="booking-card cancelled">
+                            <div class="booking-header">
+                                <div class="booking-route">
+                                    <h3>اربد ← عمان</h3>
+                                    <p class="booking-date">🗓️ الثلاثاء، 30 يوليو 2024</p>
+                                    <p class="booking-time">⏰ 10:00 صباحاً</p>
+                                </div>
+                                <div class="booking-status cancelled">ملغية</div>
+                            </div>
+                            
+                            <div class="booking-details">
+                                <div class="driver-info">
+                                    <div class="profile-avatar">خ</div>
+                                    <div>
+                                        <h4>خالد المطيري</h4>
+                                        <div class="rating">★★★☆☆</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="booking-info">
+                                    <p>🚗 هايلكس أبيض</p>
+                                    <p>💰 4 دينار</p>
+                                    <p>👥 مقعد واحد</p>
+                                </div>
+                            </div>
+                            
+                            <div class="booking-actions">
+                                <button class="btn btn-secondary" onclick="bookAgain('5')">احجز رحلة مشابهة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- رسالة عدم وجود رحلات سابقة -->
+                <div id="no-past-bookings" class="no-bookings hidden">
+                    <div class="card text-center">
+                        <h3>لا توجد رحلات سابقة</h3>
+                        <p class="text-muted">ستظهر رحلاتك المكتملة هنا</p>
+                        <a href="search.html" class="btn btn-primary">ابحث عن رحلة</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إحصائيات الحجوزات -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">إحصائيات حجوزاتي</h2>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">حجوزات قادمة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">رحلات مكتملة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">رحلة ملغية</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">375 دينار</div>
+                        <div class="stat-label">إجمالي المدفوع</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 صحرواي - جميع الحقوق محفوظة</p>
+            <p>تطبيق مشاركة الرحلات الذكي - والقانوني</p>
+        </div>
+    </footer>
+
+    <!-- ملفات JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/bookings.js"></script>
+</body>
+</html>
+

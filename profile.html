@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحرواي - الملف الشخصي</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="images/sahrawi_logo.png" alt="صحرواي" class="nav-logo">
+                <span class="nav-title">صحرواي</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="search.html" class="nav-link">البحث عن رحلة</a>
+                <a href="add-trip.html" class="nav-link">إضافة رحلة</a>
+                <a href="profile.html" class="nav-link active">الملف الشخصي</a>
+                <a href="bookings.html" class="nav-link">حجوزاتي</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <!-- رأس الملف الشخصي -->
+            <div class="profile-header-section">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profile-avatar">م</div>
+                    <div class="profile-info">
+                        <h1 id="profile-name">محمد السالم</h1>
+                        <div class="rating">
+                            <span class="star">★★★★☆</span>
+                            <span>4.2 من 5</span>
+                        </div>
+                        <p class="text-muted">عضو منذ يناير 2024</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <!-- الإحصائيات الشخصية -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">إحصائياتي</h2>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">23</div>
+                            <div class="stat-label">رحلة مكتملة</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">رحلة كسائق</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">11</div>
+                            <div class="stat-label">رحلة كراكب</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1,250 دينار</div>
+                            <div class="stat-label">إجمالي التوفير</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- معلومات شخصية -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">معلومات شخصية</h2>
+                    </div>
+                    
+                    <form id="profile-form" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-fullname">الاسم الكامل</label>
+                                <input type="text" id="profile-fullname" value="محمد أحمد السالم">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profile-phone">رقم الهاتف</label>
+                                <input type="tel" id="profile-phone" value="0501234567">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-email">البريد الإلكتروني</label>
+                                <input type="email" id="profile-email" value="mohammed@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profile-city">المدينة</label>
+                                <input type="text" id="profile-city" value="الرياض">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- معلومات السيارة -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">معلومات السيارة</h2>
+                    </div>
+                    
+                    <form id="car-form" class="car-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="car-make">نوع السيارة</label>
+                                <input type="text" id="car-make" value="كورولا" placeholder="مثل: كامري، أكورد">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="car-model">الموديل</label>
+                                <input type="text" id="car-model" value="2020" placeholder="سنة الصنع">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="car-color">اللون</label>
+                                <input type="text" id="car-color" value="أزرق" placeholder="لون السيارة">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="car-seats">عدد المقاعد</label>
+                                <select id="car-seats">
+                                    <option value="4" selected>4 مقاعد</option>
+                                    <option value="5">5 مقاعد</option>
+                                    <option value="7">7 مقاعد</option>
+                                    <option value="8">8 مقاعد</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">حفظ معلومات السيارة</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- الرحلات الأخيرة -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">رحلاتي الأخيرة</h2>
+                    </div>
+                    
+                    <div class="recent-trips">
+                        <div class="trip-item">
+                            <div class="trip-info">
+                                <h4>الزرقاء ← الطفيلة</h4>
+                                <p class="trip-date">15 أغسطس 2024</p>
+                                <span class="trip-role driver">سائق</span>
+                            </div>
+                            <div class="trip-status completed">مكتملة</div>
+                        </div>
+                        
+                        <div class="trip-item">
+                            <div class="trip-info">
+                                <h4>اربد ← العقبة </h4>
+                                <p class="trip-date">10 أغسطس 2024</p>
+                                <span class="trip-role passenger">راكب</span>
+                            </div>
+                            <div class="trip-status completed">مكتملة</div>
+                        </div>
+                        
+                        <div class="trip-item">
+                            <div class="trip-info">
+                                <h4>المفرق ← الزرقاء</h4>
+                                <p class="trip-date">5 أغسطس 2024</p>
+                                <span class="trip-role driver">سائق</span>
+                            </div>
+                            <div class="trip-status completed">مكتملة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التقييمات -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">التقييمات الأخيرة</h2>
+                    </div>
+                    
+                    <div class="reviews-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="profile-avatar">أ</div>
+                                <div>
+                                    <h4>أحمد محمد</h4>
+                                    <div class="rating">★★★★★</div>
+                                </div>
+                            </div>
+                            <p class="review-text">"سائق ممتاز ومهذب، الرحلة كانت مريحة وآمنة."</p>
+                            <p class="review-date">منذ أسبوع</p>
+                        </div>
+                        
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="profile-avatar">ف</div>
+                                <div>
+                                    <h4>فاطمة العلي</h4>
+                                    <div class="rating">★★★★☆</div>
+                                </div>
+                            </div>
+                            <p class="review-text">"راكب محترم ومتعاون، أنصح بالتعامل معه."</p>
+                            <p class="review-date">منذ أسبوعين</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 صحرواي - جميع الحقوق محفوظة</p>
+            <p>تطبيق مشاركة الرحلات الذكي - والقانوني</p>
+        </div>
+    </footer>
+
+    <!-- ملفات JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
+

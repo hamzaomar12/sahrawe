@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحرواي - إضافة رحلة</title>
+    <link rel="stylesheet" href="css/style.css">
+
+
+
+    
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="images/sahrawi_logo.png" alt="صحرواي" class="nav-logo">
+                <span class="nav-title">صحرواي</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="search.html" class="nav-link">البحث عن رحلة</a>
+                <a href="add-trip.html" class="nav-link active">إضافة رحلة</a>
+                <a href="profile.html" class="nav-link">الملف الشخصي</a>
+                <a href="bookings.html" class="nav-link">حجوزاتي</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">إضافة رحلة جديدة</h1>
+                <p class="page-subtitle">شارك رحلتك مع الآخرين واربح المال</p>
+            </div>
+
+            <!-- نموذج إضافة الرحلة -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">تفاصيل الرحلة</h2>
+                </div>
+                
+                <form id="add-trip-form" class="add-trip-form">
+                    <!-- معلومات الرحلة الأساسية -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">معلومات الرحلة</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="trip-from">من *</label>
+                                <input type="text" id="trip-from" placeholder="نقطة الانطلاق" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="trip-to">إلى *</label>
+                                <input type="text" id="trip-to" placeholder="الوجهة" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="trip-date">التاريخ *</label>
+                                <input type="date" id="trip-date" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="trip-time">وقت المغادرة *</label>
+                                <input type="time" id="trip-time" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معلومات المقاعد والسعر -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">المقاعد والسعر</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="trip-seats">عدد المقاعد المتاحة *</label>
+                                <select id="trip-seats" required>
+                                    <option value="">اختر عدد المقاعد</option>
+                                    <option value="1">مقعد واحد</option>
+                                    <option value="2">مقعدان</option>
+                                    <option value="3">ثلاثة مقاعد</option>
+                                    <option value="4">أربعة مقاعد</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="trip-price">سعر المقعد (دينار) *</label>
+                                <input type="number" id="trip-price" placeholder="السعر للمقعد الواحد" min="1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معلومات السيارة -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">معلومات السيارة</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="car-model">نوع السيارة</label>
+                                <input type="text" id="car-model" placeholder="مثل: كامري، أكورد، كورولا">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="car-color">لون السيارة</label>
+                                <input type="text" id="car-color" placeholder="مثل: أبيض، أسود، فضي">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معلومات إضافية -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">معلومات إضافية</h3>
+                        
+                        <div class="form-group">
+                            <label for="trip-notes">ملاحظات عن الرحلة</label>
+                            <textarea id="trip-notes" rows="4" placeholder="أي معلومات إضافية عن الرحلة..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التحكم -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">إضافة الرحلة</button>
+                        <button type="reset" class="btn btn-secondary">إعادة تعيين</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- نصائح للسائقين -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">نصائح للسائقين</h3>
+                </div>
+                
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-icon">🚗</span>
+                        <div class="tip-content">
+                            <h4>تأكد من حالة السيارة</h4>
+                            <p>تأكد من أن سيارتك في حالة جيدة وآمنة للسفر</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <span class="tip-icon">⏰</span>
+                        <div class="tip-content">
+                            <h4>كن دقيقاً في المواعيد</h4>
+                            <p>احرص على الالتزام بالوقت المحدد للمغادرة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <span class="tip-icon">💰</span>
+                        <div class="tip-content">
+                            <h4>حدد سعراً عادلاً</h4>
+                            <p>ضع سعراً مناسباً يغطي تكاليف الوقود والصيانة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <span class="tip-icon">📱</span>
+                        <div class="tip-content">
+                            <h4>تواصل مع الركاب</h4>
+                            <p>كن متاحاً للتواصل مع الركاب قبل وأثناء الرحلة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 صحرواي - جميع الحقوق محفوظة</p>
+            <p>تطبيق مشاركة الرحلات الذكي - والقانوني</p>
+        </div>
+    </footer>
+
+    <!-- ملفات JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/add-trip.js"></script>
+</body>
+</html>
+

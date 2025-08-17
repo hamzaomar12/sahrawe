@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحرواي - مشاركة الرحلات</title>
+    <meta name="description" content="تطبيق صحرواي لمشاركة الرحلات - وسيلة نقل اقتصادية ومريحة">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/sahrawi_logo.png">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="sahrawi_logo.png" alt="شعار صحرواي">
+                    <span class="logo-text">صحرواي</span>
+                </a>
+                
+                <nav>
+                    <ul class="nav">
+                        <li><a href="index.html" class="nav-link active">الرئيسية</a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('search')">البحث عن رحلة</a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('add-trip')">إضافة رحلة</a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('profile')">الملف الشخصي</a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('bookings')">حجوزاتي</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+        <div class="container">
+            <!-- صفحة الرئيسية -->
+            <div id="home-page" class="page">
+                <!-- القسم الترحيبي -->
+                <section class="hero fade-in">
+                    <h1 class="hero-title">مرحباً بك في صحرواي</h1>
+                    <p class="hero-subtitle">شارك رحلتك ووفر المال - وسيلة نقل ذكية واقتصادية</p>
+                    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="showPage('search')">ابحث عن رحلة</button>
+                        <button class="btn btn-secondary" onclick="showPage('add-trip')">أضف رحلة</button>
+                    </div>
+                </section>
+
+                <!-- نموذج البحث السريع -->
+                <section class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">بحث سريع</h2>
+                    </div>
+                    <form id="quick-search-form" class="grid grid-2">
+                        <div class="form-group">
+                            <label class="form-label">من</label>
+                            <input type="text" class="form-input" placeholder="نقطة الانطلاق" id="quick-from">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">إلى</label>
+                            <input type="text" class="form-input" placeholder="الوجهة" id="quick-to">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">التاريخ</label>
+                            <input type="date" class="form-input" id="quick-date">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">عدد الركاب</label>
+                            <select class="form-select" id="quick-passengers">
+                                <option value="1">راكب واحد</option>
+                                <option value="2">راكبان</option>
+                                <option value="3">ثلاثة ركاب</option>
+                                <option value="4">أربعة ركاب</option>
+                            </select>
+                        </div>
+                    </form>
+                    <button class="btn btn-primary" onclick="quickSearch()" style="margin-top: 16px;">ابحث الآن</button>
+                </section>
+
+                <!-- الإحصائيات -->
+                <section class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">1,250</span>
+                        <span class="stat-label">رحلة مكتملة</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">850</span>
+                        <span class="stat-label">مستخدم نشط</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">معدل الرضا</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">45%</span>
+                        <span class="stat-label">توفير في التكلفة</span>
+                    </div>
+                </section>
+
+                <!-- الرحلات المميزة -->
+                <section>
+                    <h2 style="margin-bottom: 24px; color: var(--primary-color);">الرحلات المتاحة اليوم</h2>
+                    <div class="grid grid-2" id="featured-trips">
+                        <!-- سيتم ملء الرحلات بواسطة JavaScript -->
+                    </div>
+                </section>
+
+                <!-- شهادات المستخدمين -->
+                <section>
+                    <h2 style="margin-bottom: 24px; color: var(--primary-color); text-align: center;">ماذا يقول مستخدمونا</h2>
+                    <div class="grid grid-3">
+                        <div class="card">
+                            <div class="profile-header">
+                                <div class="profile-avatar">أ</div>
+                                <div class="profile-info">
+                                    <h3>أحمد محمد</h3>
+                                    <div class="rating">
+                                        <span class="star">★★★★★</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p>"تطبيق رائع وفر لي الكثير من المال في رحلاتي اليومية. السائقون محترمون والخدمة ممتازة."</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="profile-header">
+                                <div class="profile-avatar">ف</div>
+                                <div class="profile-info">
+                                    <h3>فاطمة العلي</h3>
+                                    <div class="rating">
+                                        <span class="star">★★★★★</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p>"كسائقة، ساعدني التطبيق في تغطية تكاليف الوقود وتكوين صداقات جديدة في الطريق."</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="profile-header">
+                                <div class="profile-avatar">م</div>
+                                <div class="profile-info">
+                                    <h3>محمد السالم</h3>
+                                    <div class="rating">
+                                        <span class="star">★★★★☆</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p>"واجهة سهلة الاستخدام وأمان عالي. أنصح به لكل من يريد توفير المال والوقت."</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- صفحة البحث عن رحلة -->
+            <div id="search-page" class="page hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">البحث عن رحلة</h2>
+                    </div>
+                    
+                    <form id="search-form" class="grid grid-2">
+                        <div class="form-group">
+                            <label class="form-label">من</label>
+                            <input type="text" class="form-input" placeholder="نقطة الانطلاق" id="search-from" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">إلى</label>
+                            <input type="text" class="form-input" placeholder="الوجهة" id="search-to" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">التاريخ</label>
+                            <input type="date" class="form-input" id="search-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">عدد الركاب</label>
+                            <select class="form-select" id="search-passengers">
+                                <option value="1">راكب واحد</option>
+                                <option value="2">راكبان</option>
+                                <option value="3">ثلاثة ركاب</option>
+                                <option value="4">أربعة ركاب</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الحد الأقصى للسعر</label>
+                            <input type="number" class="form-input" placeholder="السعر بالدينار" id="search-max-price">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">وقت المغادرة</label>
+                            <select class="form-select" id="search-time">
+                                <option value="">أي وقت</option>
+                                <option value="morning">صباحاً (6-12)</option>
+                                <option value="afternoon">ظهراً (12-18)</option>
+                                <option value="evening">مساءً (18-24)</option>
+                                <option value="night">ليلاً (24-6)</option>
+                            </select>
+                        </div>
+                    </form>
+                    
+                    <button class="btn btn-primary" onclick="performTripSearch()" style="margin-top: 16px;">ابحث عن الرحلات</button>
+                </div>
+
+                <!-- نتائج البحث -->
+                <div id="search-results" class="hidden">
+                    <h3 style="margin: 24px 0; color: var(--primary-color);">نتائج البحث</h3>
+                    <div id="search-results-list"></div>
+                </div>
+            </div>
+
+            <!-- صفحة إضافة رحلة -->
+            <div id="add-trip-page" class="page hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">إضافة رحلة جديدة</h2>
+                    </div>
+                    
+                    <form id="add-trip-form">
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label">من</label>
+                                <input type="text" class="form-input" placeholder="نقطة الانطلاق" id="trip-from" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">إلى</label>
+                                <input type="text" class="form-input" placeholder="الوجهة" id="trip-to" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">التاريخ</label>
+                                <input type="date" class="form-input" id="trip-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">وقت المغادرة</label>
+                                <input type="time" class="form-input" id="trip-time" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">عدد المقاعد المتاحة</label>
+                                <select class="form-select" id="trip-seats" required>
+                                    <option value="">اختر عدد المقاعد</option>
+                                    <option value="1">مقعد واحد</option>
+                                    <option value="2">مقعدان</option>
+                                    <option value="3">ثلاثة مقاعد</option>
+                                    <option value="4">أربعة مقاعد</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">سعر المقعد (دينار)</label>
+                                <input type="number" class="form-input" placeholder="السعر للمقعد الواحد" id="trip-price" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">معلومات إضافية</label>
+                            <textarea class="form-input" rows="4" placeholder="أي معلومات إضافية عن الرحلة..." id="trip-notes" style="resize: vertical;"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">معلومات السيارة</label>
+                            <div class="grid grid-2">
+                                <input type="text" class="form-input" placeholder="نوع السيارة" id="car-model">
+                                <input type="text" class="form-input" placeholder="لون السيارة" id="car-color">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">إضافة الرحلة</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- صفحة الملف الشخصي -->
+            <div id="profile-page" class="page hidden">
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profile-avatar">م</div>
+                        <div class="profile-info">
+                            <h2 id="profile-name">محمد أحمد</h2>
+                            <div class="rating">
+                                <span class="star">★★★★☆</span>
+                                <span style="margin-right: 8px;">4.2 من 5</span>
+                            </div>
+                            <p class="text-muted">عضو منذ يناير 2024</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-2">
+                        <div>
+                            <h3 style="color: var(--primary-color); margin-bottom: 16px;">معلومات شخصية</h3>
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label class="form-label">الاسم الكامل</label>
+                                    <input type="text" class="form-input" value="محمد أحمد السالم" id="profile-fullname">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">رقم الهاتف</label>
+                                    <input type="tel" class="form-input" value="0501234567" id="profile-phone">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">البريد الإلكتروني</label>
+                                    <input type="email" class="form-input" value="mohammed@example.com" id="profile-email">
+                                </div>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </form>
+                        </div>
+                        
+                        <div>
+                            <h3 style="color: var(--primary-color); margin-bottom: 16px;">إحصائيات</h3>
+                            <div class="stats" style="flex-direction: column; text-align: right;">
+                                <div class="stat-item" style="margin-bottom: 16px;">
+                                    <span class="stat-number">23</span>
+                                    <span class="stat-label">رحلة مكتملة</span>
+                                </div>
+                                <div class="stat-item" style="margin-bottom: 16px;">
+                                    <span class="stat-number">12</span>
+                                    <span class="stat-label">رحلة كسائق</span>
+                                </div>
+                                <div class="stat-item" style="margin-bottom: 16px;">
+                                    <span class="stat-number">11</span>
+                                    <span class="stat-label">رحلة كراكب</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">1,250 دينار</span>
+                                    <span class="stat-label">إجمالي التوفير</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الحجوزات -->
+            <div id="bookings-page" class="page hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">حجوزاتي</h2>
+                    </div>
+                    
+                    <div class="grid grid-2">
+                        <div>
+                            <h3 style="color: var(--primary-color); margin-bottom: 16px;">الحجوزات القادمة</h3>
+                            <div id="upcoming-bookings">
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 style="color: var(--primary-color); margin-bottom: 16px;">الرحلات السابقة</h3>
+                            <div id="past-bookings">
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 صحرواي - جميع الحقوق محفوظة</p>
+            <p>تطبيق مشاركة الرحلات الذكي والآمن</p>
+        </div>
+    </footer>
+
+    <!-- تحميل ملفات JavaScript -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
